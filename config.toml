@@ -22,7 +22,13 @@ kv_db_file = "kv.DB"
 #######################################################################
 blockchain_rpc_endpoint = "https://evmrpc-testnet.0g.ai"
 log_contract_address = "0x22E03a6A89B950F1c82ec5e74F8eCa321a105296"
-log_sync_start_block_number = 1
+# Skip historical blocks — start syncing from a recent block so the node
+# catches up in minutes instead of hours. New agent writes happen at
+# the chain tip so nothing useful lives before this point for zer0Gig.
+log_sync_start_block_number = 28690000
+# Force resync from the above start block, discarding any previous progress.
+# Needed when bumping LOG_SYNC_START_BLOCK in generate-config.js.
+force_log_sync_from_start_block_number = true
 
 #######################################################################
 ###                     RPC Config Options                          ###
@@ -36,7 +42,3 @@ zgs_node_urls = ""
 ###                     Misc Config Options                         ###
 #######################################################################
 log_config_file = "log_config"
-
-Generated config with 202 stream IDs.
-Global streams: 2
-Per-agent streams: 200
