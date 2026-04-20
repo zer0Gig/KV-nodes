@@ -1,0 +1,13 @@
+{
+  "name": "zer0gig-kv-node-setup",
+  "version": "1.0.0",
+  "description": "Local 0G KV Node setup + config generator for zer0Gig agent-runtime",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "generate": "node generate-config.js > config.toml"
+  },
+  "dependencies": {
+    "ethers": "^6.13.1"
+  }
+}
