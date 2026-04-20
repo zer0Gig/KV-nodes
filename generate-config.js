@@ -86,8 +86,19 @@ force_log_sync_from_start_block_number = true
 #######################################################################
 rpc_enabled = true
 rpc_listen_address = "0.0.0.0:6789"
-indexer_url = "https://indexer-storage-turbo-testnet.0g.ai"
+indexer_url = "https://indexer-storage-testnet-turbo.0g.ai"
 zgs_node_urls = ""
+
+#######################################################################
+###                  Stream Data Sync Options                       ###
+#######################################################################
+# Skip transactions where the data isn't fetchable after this many retries.
+# Without this, the node blocks indefinitely on unrelated missing data on the
+# testnet (storage nodes don't always have every file). Skipping lets the
+# node advance to our own writes. 0 = retry forever.
+max_download_retries = 3
+download_timeout_ms = 5000
+download_retry_interval_ms = 500
 
 #######################################################################
 ###                     Misc Config Options                         ###
